@@ -35,7 +35,7 @@ import {
 // cx-stream + word-highlight pipeline remains the single submission path.
 let voqStore = null;
 
-const PAGE_VERSION = 'w76-wyoming-finalize-race-2026-06-16-1';
+const PAGE_VERSION = 'w79-keyboard-aware-composer-2026-11-25-1';
 const STORE_IMPORT_CACHE = 'store_import_cache=m8-tts-vu-asr-style-continuous-2026-06-04-82';
 const ADMIN_ENDPOINT = 'plugins/a0_voqualizer/voqualizer_admin';
 const MESSAGE_ENDPOINT = 'plugins/a0_voqualizer/voqualizer_message_async';
@@ -3551,10 +3551,56 @@ function initVoqualizerPage() {
   });
 }
 
+// Keyboard-aware composer: track the visual viewport so the composer stays
+// visible when the on-screen keyboard overlays the page. Works in both
+// browser and fullscreen/standalone/PWA modes where 100dvh alone is unreliable.
+function installKeyboardAwareComposer() {
+  const root = document.documentElement;
+  if (!root) return;
+  const setOffset = (px) => {
+    const value = Math.max(0, Math.round(Number(px) || 0));
+    root.style.setProperty('--voq-kb-offset', value + 'px');
+  };
+  const vv = window.visualViewport;
+  const recompute = () => {
+    if (!vv) { setOffset(0); return; }
+    // Keyboard eats the space between visualViewport bottom and layout bottom.
+    const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    // Ignore tiny offsets from URL bar dynamics; only count real keyboard.
+    setOffset(offset > 80 ? offset : 0);
+  };
+  if (vv) {
+    vv.addEventListener('resize', recompute);
+    vv.addEventListener('scroll', recompute);
+  }
+  window.addEventListener('resize', recompute);
+  window.addEventListener('orientationchange', () => setTimeout(recompute, 120));
+  // On focus of prompt, scroll it into view after keyboard animation settles.
+  const scrollPromptIntoView = () => {
+    const input = document.getElementById('voq-prompt-input');
+    if (!input) return;
+    setTimeout(() => {
+      try { input.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (_err) {}
+    }, 180);
+    setTimeout(recompute, 220);
+    setTimeout(recompute, 450);
+  };
+  document.addEventListener('focusin', (ev) => {
+    const t = ev && ev.target;
+    if (t && t.id === 'voq-prompt-input') scrollPromptIntoView();
+  });
+  document.addEventListener('focusout', (ev) => {
+    const t = ev && ev.target;
+    if (t && t.id === 'voq-prompt-input') setTimeout(recompute, 220);
+  });
+  recompute();
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initVoqualizerPage, { once: true });
+  document.addEventListener('DOMContentLoaded', () => { initVoqualizerPage(); installKeyboardAwareComposer(); }, { once: true });
 } else {
   initVoqualizerPage();
+  installKeyboardAwareComposer();
 }
 
 export {
