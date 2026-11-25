@@ -3575,23 +3575,48 @@ function installKeyboardAwareComposer() {
   }
   window.addEventListener('resize', recompute);
   window.addEventListener('orientationchange', () => setTimeout(recompute, 120));
-  // On focus of prompt, scroll it into view after keyboard animation settles.
+  // On focus of prompt, poll viewport for up to ~1200ms because in fullscreen /
+  // PWA mode the keyboard geometry can settle after our initial focusin fires,
+  // so a single recompute misses the first opening animation.
+  let focusPollTimer = null;
+  const clearFocusPoll = () => {
+    if (focusPollTimer) { clearInterval(focusPollTimer); focusPollTimer = null; }
+  };
   const scrollPromptIntoView = () => {
     const input = document.getElementById('voq-prompt-input');
     if (!input) return;
-    setTimeout(() => {
-      try { input.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (_err) {}
-    }, 180);
-    setTimeout(recompute, 220);
-    setTimeout(recompute, 450);
+    try { input.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (_err) {}
+  };
+  const beginFocusPoll = () => {
+    clearFocusPoll();
+    const started = Date.now();
+    let lastOffset = -1;
+    focusPollTimer = setInterval(() => {
+      recompute();
+      const current = parseInt(root.style.getPropertyValue('--voq-kb-offset') || '0', 10) || 0;
+      if (current !== lastOffset) {
+        lastOffset = current;
+        // Re-scroll once the keyboard has actually opened so the input ends up
+        // above it regardless of the fullscreen first-focus race.
+        if (current > 0) scrollPromptIntoView();
+      }
+      if (Date.now() - started > 1200) clearFocusPoll();
+    }, 60);
   };
   document.addEventListener('focusin', (ev) => {
     const t = ev && ev.target;
-    if (t && t.id === 'voq-prompt-input') scrollPromptIntoView();
+    if (t && t.id === 'voq-prompt-input') {
+      recompute();
+      setTimeout(scrollPromptIntoView, 180);
+      beginFocusPoll();
+    }
   });
   document.addEventListener('focusout', (ev) => {
     const t = ev && ev.target;
-    if (t && t.id === 'voq-prompt-input') setTimeout(recompute, 220);
+    if (t && t.id === 'voq-prompt-input') {
+      clearFocusPoll();
+      setTimeout(recompute, 220);
+    }
   });
   recompute();
 }
