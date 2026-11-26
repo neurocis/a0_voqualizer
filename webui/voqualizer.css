@@ -1119,9 +1119,10 @@ body {
   right: 0;
   min-width: 271px;
   width: max-content;
-  max-width: min(82vw, 397px);
+  max-width: min(90vw, 420px);
   max-height: 60vh;
   overflow-y: auto;
+  overflow-x: hidden;
   margin: 0;
   padding: 6px;
   list-style: none;
@@ -1135,9 +1136,13 @@ body {
 .voq-context-menu li {
   padding: 10px 12px;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
   cursor: pointer;
   color: var(--voq-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .voq-context-menu li:hover,
 .voq-context-menu li[data-active="true"] {
