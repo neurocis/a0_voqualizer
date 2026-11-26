@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = ROOT / 'webui' / 'voqualizer.html'
+HTML = ROOT / 'webui' / 'index.html'
 JS = ROOT / 'webui' / 'voqualizer.js'
 REF = ROOT / 'webui' / 'voqualizer-legacy-reference.html'
 

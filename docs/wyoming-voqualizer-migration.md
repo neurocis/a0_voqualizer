@@ -380,7 +380,7 @@ Next implementation step: W18 will re-point the standalone Voqualizer web UI ont
 Implemented scaffold:
 
 - new `webui/voqualizer-wyoming.html` is a minimal standalone page built on top of the W17 `WyomingWsClient` adapter;
-- it lives alongside legacy `webui/voqualizer.html` which remains in-tree as the reference implementation per the breaking-rewrite plan;
+- it lives alongside legacy `webui/index.html` which remains in-tree as the reference implementation per the breaking-rewrite plan;
 - supports text submit, mic capture sample loop, TTS audio playback via Wyoming `audio-*` events, and response text streaming;
 - selects the Wyoming interface via `?interface=<id>` query parameter; the interface boundary picks the fixed Agent Zero ctxID server-side.
 
@@ -931,7 +931,7 @@ await window.voqualizerWyomingConfigureWeb()
 
 ### W56 canonical standalone page migration
 
-Corrected the migration target: `webui/voqualizer.html` is now the Wyoming web
+Corrected the migration target: `webui/index.html` is now the Wyoming web
 interface. The older custom-protocol page is retained only as
 `webui/voqualizer-legacy-reference.html`, and `voqualizer-wyoming.html` remains
 as a compatibility alias for earlier links.
@@ -939,7 +939,7 @@ as a compatibility alias for earlier links.
 
 ### W57 UI-preserving Wyoming protocol migration
 
-Corrected W56: the canonical `voqualizer.html` must preserve the polished
+Corrected W56: the canonical `index.html` must preserve the polished
 standalone visual layout and controls. Restored the existing HTML/CSS/DOM shape
 from the legacy reference and moved the Wyoming migration into `voqualizer.js` as
 the primary transport. Existing send, context picker, mic/speaker controls,
@@ -969,7 +969,7 @@ their own controls.
 ### W60 Voqualizer logout next redirect
 
 Updated the standalone Voqualizer web chat logout action to preserve a return
-path. The logout anchor now includes `next=/plugins/a0_voqualizer/webui/voqualizer.html`,
+path. The logout anchor now includes `next=/plugins/a0_voqualizer/webui/index.html`,
 and the page script dynamically refreshes that next target with the current
 query string so login returns to Voqualizer rather than the standard login flow
 with no next destination.

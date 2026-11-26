@@ -1,6 +1,6 @@
 """Static markers test for the W18 Wyoming-based standalone page.
 
-The new page lives alongside the legacy webui/voqualizer.html, which remains
+The new page lives alongside the legacy webui/index.html, which remains
 in-tree for reference per the breaking-rewrite plan.
 """
 from pathlib import Path

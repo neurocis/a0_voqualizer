@@ -2,14 +2,14 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = ROOT / 'webui' / 'voqualizer.html'
+HTML = ROOT / 'webui' / 'index.html'
 JS = ROOT / 'webui' / 'voqualizer.js'
 
 
 def test_logout_anchor_has_voqualizer_next_fallback():
     src = HTML.read_text()
     assert 'id="voq-logout-button"' in src
-    assert 'href="/logout?next=%2Fplugins%2Fa0_voqualizer%2Fwebui%2Fvoqualizer.html"' in src
+    assert 'href="/logout?next=%2Fplugins%2Fa0_voqualizer%2Fwebui%2Findex.html"' in src
     assert 'w62-wyoming-runtime-autostart-2026-06-09-1' in src
 
 

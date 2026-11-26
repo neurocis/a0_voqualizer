@@ -3318,7 +3318,7 @@ async function ensureWorklet(ctx) {
 }
 
 function voqualizerCanonicalPathWithSearch() {
-  const path = '/plugins/a0_voqualizer/webui/voqualizer.html';
+  const path = '/plugins/a0_voqualizer/webui/index.html';
   const search = globalThis.location?.search || '';
   return `${path}${search || ''}`;
 }
@@ -3372,7 +3372,7 @@ function initVoqualizerPage() {
   globalThis.__voqualizer_page = {
     version: PAGE_VERSION,
     loadedAt: Date.now(),
-    route: '/plugins/a0_voqualizer/webui/voqualizer.html',
+    route: '/plugins/a0_voqualizer/webui/index.html',
     milestone: 7,
     wordPlanCapability: false,
     lastWordPlanUtteranceId: '',

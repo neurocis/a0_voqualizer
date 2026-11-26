@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / 'extensions' / 'webui' / 'chat-input-box-end' / 'voqualizer-buttons.html'
 WYOMING = ROOT / 'extensions' / 'webui' / 'chat-input-box-end' / 'voqualizer-wyoming-buttons.html'
-CANONICAL = ROOT / 'webui' / 'voqualizer.html'
+CANONICAL = ROOT / 'webui' / 'index.html'
 JS = ROOT / 'webui' / 'voqualizer.js'
 
 

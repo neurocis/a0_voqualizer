@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = ROOT / 'webui' / 'voqualizer.js'
-HTML = ROOT / 'webui' / 'voqualizer.html'
+HTML = ROOT / 'webui' / 'index.html'
 
 
 def test_standalone_send_autostarts_runtime_before_connect():

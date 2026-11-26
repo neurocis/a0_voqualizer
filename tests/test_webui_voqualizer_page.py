@@ -1,7 +1,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = ROOT / "webui" / "voqualizer.html"
+HTML = ROOT / "webui" / "index.html"
 CSS = ROOT / "webui" / "voqualizer.css"
 JS = ROOT / "webui" / "voqualizer.js"
 CONVERSATION_MODE = ROOT / 'webui' / 'conversation-mode.js'
@@ -338,7 +338,7 @@ def test_voqualizer_logout_link_and_debug():
     html = read(HTML)
     js = read(JS)
     assert 'id="voq-logout-button"' in html
-    assert 'href="/logout?next=%2Fplugins%2Fa0_voqualizer%2Fwebui%2Fvoqualizer.html"' in html
+    assert 'href="/logout?next=%2Fplugins%2Fa0_voqualizer%2Fwebui%2Findex.html"' in html
     assert 'aria-label="Log out of Agent Zero"' in html
     assert '>logout<' in html
     assert "lastLogoutClickAt" in js
