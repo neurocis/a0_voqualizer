@@ -1117,10 +1117,11 @@ body {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  min-width: 271px;
-  width: max-content;
-  max-width: min(90vw, 420px);
-  max-height: 60vh;
+  /* Keep the entire picklist inside narrow portrait viewports. */
+  min-width: 0;
+  width: min(420px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(60vh, calc(100dvh - 96px));
   overflow-y: auto;
   overflow-x: hidden;
   margin: 0;
@@ -1140,9 +1141,9 @@ body {
   line-height: 1.4;
   cursor: pointer;
   color: var(--voq-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .voq-context-menu li:hover,
 .voq-context-menu li[data-active="true"] {
