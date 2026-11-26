@@ -1138,7 +1138,7 @@ body {
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 0.875rem;
-  line-height: 1.4;
+  line-height: 1.12;
   cursor: pointer;
   color: var(--voq-text);
   white-space: normal;
